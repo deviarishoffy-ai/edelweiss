@@ -871,7 +871,12 @@ async function sendToGSheet(p, btnElement) {
   showToast('MENGIRIM & MENYALIN BARIS INI...', 'info');
   
   // Fire and Forget fetch di background
-  const sendPayload = { ...p, lamaRawat: calculatedLamaRawat };
+  // Khusus tab kualitatif, kirimkan nilai lamaAb agar yang masuk ke Spreadsheet adalah Lama AB (bukan Lama Rawat Inap)
+  const sendPayload = { 
+    ...p, 
+    lamaRawat: currentTab === 'kualitatif' ? (p.lamaAb || '') : calculatedLamaRawat,
+    lamaAb: p.lamaAb || ''
+  };
   if(sendPayload.diag) sendPayload.diag = sendPayload.diag.toUpperCase();
   if(!sendPayload.ruangan) sendPayload.ruangan = 'EDELWEISS';
   sendPayload.ruangan = sendPayload.ruangan.toUpperCase();

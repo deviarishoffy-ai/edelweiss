@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.etOqPKhAhvg.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo-l5JrVgGKVELwC844E6riBHX86-w/cb=gapi.loaded_0?le=scs" async=""></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Edelweiss Symbiosis - Medify Dashboard</title>
@@ -31,7 +30,6 @@ tailwind.config = { theme: { extend: {
 [contenteditable="true"]:empty:before { content: attr(placeholder); color: #94a3b8; pointer-events: none; display: block; text-transform: none; }
 .force-upper { text-transform: uppercase; }
 </style>
-<script src="https://apis.google.com/js/api.js?onload=__iframefcb572883" type="text/javascript" charset="UTF-8" gapi_processed="true"></script>
 </head>
 <body class="bg-[url('https://i.postimg.cc/bvCK4q7V/1793889711112.jpg')] bg-cover bg-center bg-fixed min-h-screen text-slate-800 antialiased font-sans flex flex-col before:content-[''] before:absolute before:inset-0 before:bg-white/30 before:-z-10 relative z-0">
 
@@ -114,21 +112,33 @@ tailwind.config = { theme: { extend: {
       </div>
       <div class="bg-white/80 backdrop-blur-md rounded-2xl shadow-sm border border-white/60 p-6 flex items-center gap-4">
         <div class="w-14 h-14 rounded-xl bg-amber-100/80 text-amber-600 flex items-center justify-center text-2xl shadow-sm"><i class="fa-solid fa-door-open"></i></div>
-        <div><p class="text-sm font-bold text-slate-500">Pasien Sudah KRS</p><h3 class="text-3xl font-extrabold text-slate-700" id="count-krs">0</h3></div>
+        <div><p class="text-sm font-bold text-slate-500" id="label-count-krs">Pasien Sudah KRS</p><h3 class="text-3xl font-extrabold text-slate-700" id="count-krs">0</h3></div>
       </div>
     </div>
 
-    <!-- TABS NAVIGATION -->
-    <div class="flex space-x-2 mb-4 border-b border-white/50 print:hidden overflow-x-auto pb-1">
-      <button id="tab-aktif" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-6 py-2.5 shadow-sm transition-all text-slate-700"><i class="fa-solid fa-bed mr-2"></i> Lembar Kerja Aktif</button>
-      <button id="tab-krs" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-6 py-2.5 shadow-sm transition-all text-slate-700"><i class="fa-solid fa-clipboard-check mr-2"></i> Lembar KRS</button>
-      <button id="tab-kpra" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-6 py-2.5 shadow-sm transition-all text-slate-700"><i class="fa-solid fa-pills mr-2"></i> KPRA Kuantitatif</button>
-      <button id="tab-kualitatif" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-6 py-2.5 shadow-sm transition-all text-purple-700 border-b-2 border-purple-500"><i class="fa-solid fa-microscope mr-2"></i> KPRA Kualitatif</button>
+    <!-- TABS NAVIGATION + PEMILIH BULAN (DATABASE BULANAN) -->
+    <div class="flex flex-wrap justify-between items-end gap-3 mb-4 border-b border-white/50 print:hidden pb-1">
+      <div class="flex space-x-2 overflow-x-auto">
+        <button id="tab-aktif" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-5 py-2.5 shadow-sm transition-all text-slate-700 whitespace-nowrap"><i class="fa-solid fa-bed mr-2"></i> Lembar Kerja Aktif</button>
+        <button id="tab-krs" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-5 py-2.5 shadow-sm transition-all text-slate-700 whitespace-nowrap"><i class="fa-solid fa-clipboard-check mr-2"></i> Lembar KRS</button>
+        <button id="tab-kpra" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-5 py-2.5 shadow-sm transition-all text-slate-700 whitespace-nowrap"><i class="fa-solid fa-pills mr-2"></i> KPRA Kuantitatif</button>
+        <button id="tab-kualitatif" type="button" class="bg-white/75 backdrop-blur-md rounded-t-xl font-bold px-5 py-2.5 shadow-sm transition-all text-purple-700 border-b-2 border-purple-500 whitespace-nowrap"><i class="fa-solid fa-microscope mr-2"></i> KPRA Kualitatif</button>
+      </div>
+
+      <!-- Month Selector -->
+      <div class="flex items-center gap-2 bg-white/85 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm border border-medify-200 mb-1">
+        <i class="fa-solid fa-calendar-days text-medify-600 text-sm"></i>
+        <span class="text-xs font-bold text-slate-500 hidden sm:inline">Periode:</span>
+        <select id="month-selector" class="bg-transparent text-sm font-extrabold text-medify-700 focus:outline-none cursor-pointer pr-1"></select>
+      </div>
     </div>
 
     <div class="bg-white/90 backdrop-blur-xl rounded-3xl shadow-lg border border-white/60 overflow-hidden flex flex-col h-[600px] print:h-auto print:border-none print:shadow-none print:bg-white">
       <div class="px-6 py-4 border-b border-slate-200/60 bg-white/50 flex flex-wrap justify-between items-center gap-4 print:hidden">
-        <h3 class="text-lg font-bold flex items-center text-slate-700"><i class="fa-solid fa-table mr-2 text-medify-500"></i> REKAPITULASI DATA</h3>
+        <div class="flex items-center gap-3 flex-wrap">
+          <h3 class="text-lg font-bold flex items-center text-slate-700"><i class="fa-solid fa-table mr-2 text-medify-500"></i> REKAPITULASI DATA</h3>
+          <span id="active-period-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700"></span>
+        </div>
         <div class="flex items-center gap-3 flex-wrap">
           <button id="btn-add-manual" type="button" class="bg-medify-100 hover:bg-medify-200 text-medify-700 text-sm font-bold py-2 px-4 rounded-full shadow-sm transition-colors flex items-center gap-2"><i class="fa-solid fa-plus pointer-events-none"></i> Tambah Manual</button>
           
@@ -204,17 +214,107 @@ const STANDARD_BEDS = [
   'VVIP - BED 1', 'VVIP - BED 2',
   'TEGOWANGI - BED 1'
 ];
+
+const BULAN_NAMA = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const BULAN_SINGKAT = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+const LEGACY_DEFAULT_PERIOD = '2026-11'; // Data KRS lama tanpa tanggal otomatis masuk arsip November 2026
 /* ========================================================== */
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+function getTodayYMD() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function getCurrentYM() {
+  return getTodayYMD().slice(0, 7);
+}
+
+function formatPeriodLabel(ym) {
+  if (ym === 'ALL') return 'Semua Bulan';
+  const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+  if (!m) return ym || '-';
+  const idx = parseInt(m[2], 10) - 1;
+  return `${BULAN_NAMA[idx] || m[2]} ${m[1]}`;
+}
+
+function getSheetMonthCode(ym) {
+  const m = String(ym || '').match(/^(\d{4})-(\d{2})$/);
+  if (!m) return BULAN_SINGKAT[new Date().getMonth()];
+  const idx = parseInt(m[2], 10) - 1;
+  return BULAN_SINGKAT[idx] || BULAN_SINGKAT[new Date().getMonth()];
+}
+
+function getPatientPeriod(p) {
+  if (p.periode && /^\d{4}-\d{2}$/.test(p.periode)) return p.periode;
+  if (p.tglKRS && /^\d{4}-\d{2}/.test(p.tglKRS)) return p.tglKRS.slice(0, 7);
+  const ts = p.krsAt || p.kpraAt;
+  if (ts) {
+    const d = new Date(ts);
+    if (!isNaN(d.getTime())) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+  }
+  return LEGACY_DEFAULT_PERIOD;
+}
+
 let patients = [];
 let currentTab = 'aktif';
+let selectedPeriod = getCurrentYM();
 let mode = 'local';          
 let fb = null;               
 
-const tableBody = $('table-body'), tableHead = $('table-head'), searchInput = $('search-input');
+const tableBody = $('table-body'), tableHead = $('table-head'), searchInput = $('search-input'), monthSelector = $('month-selector');
+
+function populateMonthSelector() {
+  const periods = new Set();
+  const now = new Date();
+  const curY = now.getFullYear();
+
+  // Pastikan November 2026 selalu tersedia + 12 bulan tahun berjalan + 6 bulan ke depan
+  periods.add('2026-11');
+  periods.add('2026-12');
+  for (let m = 1; m <= 12; m++) {
+    periods.add(`${curY}-${String(m).padStart(2, '0')}`);
+  }
+  for (let offset = 1; offset <= 6; offset++) {
+    const f = new Date(curY, now.getMonth() + offset, 1);
+    periods.add(`${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}`);
+  }
+
+  // Tambahkan semua periode yang sudah ada di database pasien
+  patients.forEach(p => {
+    if (p.krs || p.kpra || p.periode) periods.add(getPatientPeriod(p));
+  });
+
+  const sorted = Array.from(periods).sort().reverse(); // Bulan terbaru di atas
+  const prevVal = selectedPeriod;
+
+  let html = sorted.map(ym => `<option value="${ym}">${formatPeriodLabel(ym)}</option>`).join('');
+  html += `<option value="ALL">📚 Semua Bulan (Gabungan)</option>`;
+  monthSelector.innerHTML = html;
+
+  if (prevVal === 'ALL' || sorted.includes(prevVal)) {
+    monthSelector.value = prevVal;
+  } else {
+    selectedPeriod = getCurrentYM();
+    monthSelector.value = selectedPeriod;
+  }
+}
+
+function updatePeriodBadge() {
+  const badge = $('active-period-badge');
+  if (!badge) return;
+  if (currentTab === 'aktif') {
+    badge.innerText = '🛏️ Bed Rawat Inap Real-Time';
+    badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+  } else {
+    badge.innerText = `📅 Arsip: ${formatPeriodLabel(selectedPeriod)}`;
+    badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700';
+  }
+}
 
 function showToast(message, type = 'success') {
   const t = document.createElement('div');
@@ -244,10 +344,15 @@ async function persist(id, data) {
   }
 }
 
+function matchesSelectedPeriod(p) {
+  if (selectedPeriod === 'ALL') return true;
+  return getPatientPeriod(p) === selectedPeriod;
+}
+
 function updateCounters() {
   const real = p => p.nama || p.rm;
   const activePatients = new Set(patients.filter(p => !p.krs && real(p)).map(p => (p.rm || p.nama).toUpperCase())).size;
-  const krsPatients = new Set(patients.filter(p => p.krs && real(p)).map(p => (p.rm || p.nama).toUpperCase())).size;
+  const krsPatients = new Set(patients.filter(p => p.krs && real(p) && matchesSelectedPeriod(p)).map(p => (p.rm || p.nama).toUpperCase())).size;
   
   let totalBeds = STANDARD_BEDS.length;
   const extraBeds = new Set();
@@ -260,9 +365,15 @@ function updateCounters() {
   $('count-total').innerText = (totalBeds + extraBeds.size).toLocaleString('id-ID');
   $('count-aktif').innerText = activePatients.toLocaleString('id-ID');
   $('count-krs').innerText = krsPatients.toLocaleString('id-ID');
+  $('label-count-krs').innerText = selectedPeriod === 'ALL' ? 'Pasien KRS (Semua Bulan)' : `Pasien KRS (${formatPeriodLabel(selectedPeriod)})`;
 }
 
-function refresh() { updateCounters(); renderTable(getFiltered()); }
+function refresh() {
+  populateMonthSelector();
+  updatePeriodBadge();
+  updateCounters();
+  renderTable(getFiltered());
+}
 
 function getFiltered() {
   const term = searchInput.value.toUpperCase();
@@ -283,7 +394,7 @@ function getFiltered() {
       else d.push(...pts); 
     });
   } else {
-    d = patients.filter(p => real(p) && (currentTab === 'krs' ? p.krs : p.kpra));
+    d = patients.filter(p => real(p) && (currentTab === 'krs' ? p.krs : p.kpra) && matchesSelectedPeriod(p));
   }
   
   if (term) d = d.filter(p => ['nama', 'rm', 'diag'].some(k => p[k] && String(p[k]).toUpperCase().includes(term)));
@@ -387,6 +498,11 @@ const bedCell = p => td(`<i class="fa-solid fa-bed text-slate-400 mr-1.5"></i>${
 
 function renderTable(data) {
   tableBody.innerHTML = '';
+  if (data.length === 0 && currentTab !== 'aktif') {
+    tableBody.innerHTML = `<tr><td colspan="14" class="py-12 text-center text-slate-400 font-bold text-sm">🐱 Belum ada data pasien untuk periode <span class="text-medify-600">${esc(formatPeriodLabel(selectedPeriod))}</span>.</td></tr>`;
+    return;
+  }
+
   const frag = document.createDocumentFragment();
   data.forEach((p, idx) => {
     const tr = document.createElement('tr');
@@ -466,7 +582,6 @@ let currentAutocompleteTarget = null;
 let autocompleteSelectedIndex = -1;
 let autocompleteOptions = [];
 
-// Buat elemen penampung dropdown di Body agar tidak terpengaruh table cell (Tampil Sempurna)
 const autocompleteContainer = document.createElement('ul');
 autocompleteContainer.id = 'custom-autocomplete';
 autocompleteContainer.className = 'hidden fixed z-50 bg-white border border-slate-300 shadow-2xl rounded-md max-h-60 overflow-y-auto text-sm py-1';
@@ -475,7 +590,6 @@ document.body.appendChild(autocompleteContainer);
 function showAutocomplete(inputEl, type) {
     const list = type === 'ab' ? AB_LIST : TIPE_LIST;
     const val = inputEl.value.toUpperCase();
-    // Jika ada ketikan, saring daftarnya. Jika kosong, tampilkan semua.
     autocompleteOptions = val ? list.filter(item => item.includes(val)) : list;
     
     if(autocompleteOptions.length === 0) {
@@ -500,7 +614,6 @@ function renderAutocomplete(inputEl) {
     ac.classList.remove('hidden');
     currentAutocompleteTarget = inputEl;
     
-    // Auto scroll layar kecil ke item yang sedang disorot panah
     if(autocompleteSelectedIndex >= 0) {
         const selectedLi = ac.children[autocompleteSelectedIndex];
         if(selectedLi) selectedLi.scrollIntoView({ block: 'nearest' });
@@ -513,7 +626,6 @@ function hideAutocomplete() {
     autocompleteSelectedIndex = -1;
 }
 
-// Pantau ketikan untuk Auto-Search
 tableBody.addEventListener('input', (e) => {
     if (e.target.classList.contains('input-ab')) {
         autocompleteSelectedIndex = -1;
@@ -524,7 +636,6 @@ tableBody.addEventListener('input', (e) => {
     }
 });
 
-// Pantau saat kotak di-klik (Focus) untuk menampilkan seluruh daftar
 tableBody.addEventListener('focusin', (e) => {
      if (e.target.classList.contains('input-ab')) {
         autocompleteSelectedIndex = -1;
@@ -535,14 +646,12 @@ tableBody.addEventListener('focusin', (e) => {
     }
 });
 
-// Sembunyikan saat pengguna klik keluar kotak
 tableBody.addEventListener('focusout', (e) => {
      if (e.target.classList.contains('input-ab') || e.target.classList.contains('input-tipe')) {
-         setTimeout(hideAutocomplete, 200); // Tunggu sebentar agar klik mouse sempat tercatat
+         setTimeout(hideAutocomplete, 200);
      }
 });
 
-// KENDALI KEYBOARD MURNI (PANAH ATAS, BAWAH, ENTER)
 tableBody.addEventListener('keydown', async (e) => {
     if (!currentAutocompleteTarget) return;
     
@@ -557,7 +666,6 @@ tableBody.addEventListener('keydown', async (e) => {
     } else if (e.key === 'Enter') {
         e.preventDefault();
         if (autocompleteSelectedIndex >= 0 && autocompleteSelectedIndex < autocompleteOptions.length) {
-            // Pilih dari daftar jika panah digunakan
             const selectedValue = autocompleteOptions[autocompleteSelectedIndex];
             currentAutocompleteTarget.value = selectedValue;
             const f = currentAutocompleteTarget.dataset.field;
@@ -565,7 +673,6 @@ tableBody.addEventListener('keydown', async (e) => {
             await persist(id, { [f]: selectedValue });
             hideAutocomplete();
         } else {
-            // Simpan apa pun yang diketik jika panah tidak digunakan
             const f = currentAutocompleteTarget.dataset.field;
             const id = currentAutocompleteTarget.dataset.id;
             const val = currentAutocompleteTarget.value.toUpperCase();
@@ -578,7 +685,6 @@ tableBody.addEventListener('keydown', async (e) => {
     }
 });
 
-// Kendali klik pada daftar Dropdown Kustom
 document.addEventListener('click', async (e) => {
     const li = e.target.closest('#custom-autocomplete li');
     if (li && currentAutocompleteTarget) {
@@ -591,7 +697,6 @@ document.addEventListener('click', async (e) => {
     }
 });
 
-// Amankan dropdown agar tidak melayang-layang saat layar di-scroll
 window.addEventListener('scroll', hideAutocomplete, true);
 /* ========================================================================================= */
 
@@ -618,8 +723,14 @@ tableBody.addEventListener('click', async (e) => {
     const orig = patients.find(x => x.id === id);
     if (orig) {
       const newId = Math.random().toString(36).slice(2, 11);
-      // Reset kedua memory submit saat membuat baris baru
-      await persist(newId, { ...orig, id: newId, ab: '', jumlah: '', lamaAb: '', regimen: '', rute: '', tipeTerapi: '', isSubmittedKuantitatif: false, isSubmittedKualitatif: false, tambahAbAt: Date.now() });
+      await persist(newId, {
+        ...orig,
+        id: newId,
+        periode: orig.periode || (orig.krs || orig.kpra ? getPatientPeriod(orig) : undefined),
+        ab: '', jumlah: '', lamaAb: '', regimen: '', rute: '', tipeTerapi: '',
+        isSubmittedKuantitatif: false, isSubmittedKualitatif: false,
+        tambahAbAt: Date.now()
+      });
       refresh(); 
       showToast('BARIS ANTIBIOTIK TAMBAHAN DIBUAT', 'success');
     }
@@ -631,7 +742,6 @@ tableBody.addEventListener('click', async (e) => {
     $('autodetect-pid').value = btnMagic.dataset.id; 
     $('autodetect-tab').value = currentTab; 
     
-    // PEMISAHAN KEPRIBADIAN TONGKAT AJAIB (TERMASUK MODE KOMBO UNTUK KRS)
     if (currentTab === 'kpra') {
         $('modal-magic-title').innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Deteksi Gram (Billing)';
         $('autodetect-text').placeholder = 'PASTE TEKS BILLING MEDIFY DI SINI...';
@@ -640,8 +750,7 @@ tableBody.addEventListener('click', async (e) => {
         $('modal-magic-title').innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Deteksi Hari (Tabel Rekapan)';
         $('autodetect-text').placeholder = 'PASTE TABEL REKAPAN (TGL - NAMA AB - JUMLAH) DI SINI...';
         $('modal-magic-hint').innerHTML = '<i class="fa-solid fa-circle-info text-medify-500"></i> Membaca tanggal awal & akhir pemberian untuk menghitung Lama Hari AB secara otomatis.';
-    } else if (currentTab === 'krs') {
-        // MODE KOMBO! BISA PROSES 2 TEKS SEKALIGUS
+    } else {
         $('modal-magic-title').innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Deteksi Kombo (Billing & Rekapan)';
         $('autodetect-text').placeholder = 'PASTE TEKS BILLING DAN TEKS TABEL REKAPAN SEKALIGUS DI SINI...';
         $('modal-magic-hint').innerHTML = '<i class="fa-solid fa-circle-info text-medify-500"></i> Akan mengisi Kolom Gram (utk Kuantitatif) DAN Kolom Lama Hari (utk Kualitatif) secara serentak!';
@@ -666,24 +775,41 @@ tableBody.addEventListener('change', async e => {
      const field = e.target.dataset.field;
      const id = e.target.dataset.id;
      const checked = e.target.checked;
+     const existing = patients.find(x => x.id === id) || {};
      
      let updateData = { [field]: checked };
-     if (field === 'krs' && checked) updateData.krsAt = Date.now();
-     if (field === 'kpra' && checked) updateData.kpraAt = Date.now();
+     if (field === 'krs' && checked) {
+       updateData.krsAt = Date.now();
+       const tglKrsVal = existing.tglKRS || getTodayYMD();
+       updateData.tglKRS = tglKrsVal;
+       updateData.periode = tglKrsVal.slice(0, 7);
+     }
+     if (field === 'kpra' && checked) {
+       updateData.kpraAt = Date.now();
+       if (!existing.periode) updateData.periode = getPatientPeriod(existing);
+     }
      
      await persist(id, updateData);
      refresh();
      
      if (field === 'krs') {
-         showToast(checked ? 'PASIEN DIPINDAHKAN KE LEMBAR KRS' : 'PASIEN DIKEMBALIKAN KE LEMBAR AKTIF', 'info');
+         showToast(checked ? `PASIEN DIPINDAHKAN KE KRS (${formatPeriodLabel(updateData.periode)})` : 'PASIEN DIKEMBALIKAN KE LEMBAR AKTIF', 'info');
      }
      return;
   }
   
   if (e.target.tagName === 'INPUT' && e.target.type === 'date') {
       const f = e.target.dataset.field, id = e.target.dataset.id;
-      await persist(id, { [f]: e.target.value });
+      const val = e.target.value;
+      const updateData = { [f]: val };
+      if (f === 'tglKRS' && /^\d{4}-\d{2}/.test(val)) {
+        updateData.periode = val.slice(0, 7);
+      }
+      await persist(id, updateData);
       refresh();
+      if (f === 'tglKRS' && updateData.periode && currentTab !== 'aktif' && selectedPeriod !== 'ALL' && updateData.periode !== selectedPeriod) {
+        showToast(`PASIEN DIPINDAHKAN KE PERIODE ${formatPeriodLabel(updateData.periode)}`, 'info');
+      }
   }
 });
 
@@ -692,7 +818,6 @@ tableBody.addEventListener('focusout', e => {
   if (el.hasAttribute('contenteditable')) {
     const p = patients.find(x => x.id === el.dataset.id);
     let val = el.innerText.trim();
-    // Hanya uppecase kolom Diagnosa dan Ruangan saja sebelum disimpan
     if (el.dataset.field === 'diag' || el.dataset.field === 'ruangan') {
         val = val.toUpperCase();
         el.innerText = val;
@@ -712,7 +837,7 @@ window.closeAutoDetectModal = function() {
 window.processAutoDetect = async function() {
   const text = $('autodetect-text').value;
   const pId = $('autodetect-pid').value;
-  const modeTab = $('autodetect-tab').value; // 'kpra', 'kualitatif', atau 'krs'
+  const modeTab = $('autodetect-tab').value;
   
   if(!text) return showToast('HARAP ISI TEKS', 'error');
   
@@ -744,8 +869,7 @@ window.processAutoDetect = async function() {
 
   let detectedMap = {};
   
-  // MODE 1: KUALITATIF ATAU KOMBO KRS (HARI REKAPAN)
-  if (modeTab === 'kualitatif' || modeTab === 'krs') {
+  if (modeTab === 'kualitatif' || modeTab === 'krs' || modeTab === 'aktif') {
       const lines = textUpper.split('\n');
       for (let line of lines) {
           let lineTrimmed = line.trim();
@@ -764,8 +888,7 @@ window.processAutoDetect = async function() {
       }
   } 
   
-  // MODE 2: KUANTITATIF ATAU KOMBO KRS (GRAM BILLING)
-  if (modeTab === 'kpra' || modeTab === 'krs') {
+  if (modeTab === 'kpra' || modeTab === 'krs' || modeTab === 'aktif') {
       for (let ab of antibiotics) {
          let regex = new RegExp(ab.key + "\\s*([\\d\\.,]+)?\\s*(GRAM|G|MG|ML)?([\\s\\S]{0,800}?)PAJAK\\s*0\\.00\\s*(-?\\d+)\\s*RP", "g");
          let match;
@@ -776,19 +899,17 @@ window.processAutoDetect = async function() {
              let doseVal = parseFloat((match[1] || "1").replace(',', '.'));
              let unit = match[2] || "G";
              if(unit === "MG") doseVal = doseVal / 1000;
-             let qty = parseInt(match[4] || "1"); // Menangkap qty dengan minus jika retur
+             let qty = parseInt(match[4] || "1");
              
              if(!detectedMap[ab.std]) detectedMap[ab.std] = { dates: [], billingTotal: 0 };
              detectedMap[ab.std].billingTotal += (doseVal * qty);
          }
          
-         // Jika obat terdeteksi di teks tapi regex tidak tembus, simpan key-nya
          if(!hasMatch && textUpper.includes(ab.key)) {
              if(!detectedMap[ab.std]) detectedMap[ab.std] = { dates: [], billingTotal: 0 };
          }
       }
       
-      // Konversi jika Total Gram di atas 100 (Bisa diasumsikan sebagai Milligram)
       for (let k in detectedMap) {
           if (detectedMap[k].billingTotal > 100) {
               detectedMap[k].billingTotal = detectedMap[k].billingTotal / 1000;
@@ -800,7 +921,6 @@ window.processAutoDetect = async function() {
   for (let k in detectedMap) {
       let finalObj = { ...orig, ab: k.toUpperCase() };
       
-      // Jika mendeteksi dates (Kualitatif/Kombo)
       let dates = detectedMap[k].dates || [];
       if(dates.length > 0) {
          let min = Math.min(...dates);
@@ -808,7 +928,6 @@ window.processAutoDetect = async function() {
          finalObj.lamaAb = Math.round((max - min) / 86400000) + 1;
       }
       
-      // Jika mendeteksi total billing (Kuantitatif/Kombo)
       let total = detectedMap[k].billingTotal || 0;
       if (total !== 0) {
           finalObj.jumlah = total.toFixed(2).replace('.00','');
@@ -822,10 +941,8 @@ window.processAutoDetect = async function() {
     return;
   }
 
-  // Update original row
   await persist(orig.id, finalDetected[0]);
 
-  // Clone untuk sisanya jika ada AB tambahan
   for(let i=1; i<finalDetected.length; i++) {
     const newId = Math.random().toString(36).slice(2, 11);
     let clone = { ...finalDetected[i], id: newId, isSubmittedKuantitatif: false, isSubmittedKualitatif: false, tambahAbAt: Date.now() + i };
@@ -859,19 +976,15 @@ async function sendToGSheet(p, btnElement) {
   
   try { await navigator.clipboard.writeText(copyData.join('\t')); } catch (err) {}
   
-  // Simpan status bahwa data sudah dikirim ke memori/database (Permanent Icon) TERPISAH per Tab
   const updateField = currentTab === 'kpra' ? 'isSubmittedKuantitatif' : 'isSubmittedKualitatif';
   await persist(p.id, { [updateField]: true });
   
-  // OPTIMISTIC UI: Tombol instan berubah menjadi kucing agar tidak terasa lag
   btnElement.innerHTML = '<i class="fa-solid fa-cat text-xl pointer-events-none"></i>';
   btnElement.classList.replace('text-emerald-500', 'text-medify-500'); 
   btnElement.classList.replace('hover:bg-emerald-100', 'hover:bg-medify-100');
   btnElement.title = "SUDAH DISUBMIT & DICOPY (Klik lagi jika ingin submit ulang)";
   showToast('MENGIRIM & MENYALIN BARIS INI...', 'info');
   
-  // Fire and Forget fetch di background
-  // Khusus tab kualitatif, kirimkan nilai lamaAb agar yang masuk ke Spreadsheet adalah Lama AB (bukan Lama Rawat Inap)
   const sendPayload = { 
     ...p, 
     lamaRawat: currentTab === 'kualitatif' ? (p.lamaAb || '') : calculatedLamaRawat,
@@ -881,14 +994,19 @@ async function sendToGSheet(p, btnElement) {
   if(!sendPayload.ruangan) sendPayload.ruangan = 'EDELWEISS';
   sendPayload.ruangan = sendPayload.ruangan.toUpperCase();
 
-  const payload = { type: currentTab, data: sendPayload };
+  const targetPeriod = selectedPeriod !== 'ALL' ? selectedPeriod : getPatientPeriod(p);
+  const payload = {
+    type: currentTab,
+    sheetMonth: getSheetMonthCode(targetPeriod),
+    data: sendPayload
+  };
+
   fetch(GSHEET_WEBAPP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
     .then(res => res.json())
     .then(json => {
       if(json.result === 'success') {
          showToast(`DATA MASUK KE SHEET ${json.sheet}!`, 'success');
       } else {
-         // Jika gagal dikirim, kembalikan status memorinya agar ikon Google Drive muncul lagi
          persist(p.id, { [updateField]: false });
          showToast('GAGAL: ' + json.message, 'error');
       }
@@ -903,12 +1021,27 @@ async function sendToGSheet(p, btnElement) {
 $('btn-reset-dashboard').addEventListener('click', () => { $('upload-section').classList.remove('hidden'); $('dashboard-section').classList.add('hidden'); });
 ['aktif', 'krs', 'kpra', 'kualitatif'].forEach(t => $('tab-' + t).addEventListener('click', () => switchTab(t)));
 searchInput.addEventListener('input', refresh);
+monthSelector.addEventListener('change', e => {
+  selectedPeriod = e.target.value;
+  refresh();
+  showToast(`MENAMPILKAN DATABASE: ${formatPeriodLabel(selectedPeriod)}`, 'info');
+});
 
 $('btn-upload-trigger').addEventListener('click', () => $('file-upload').click());
 $('btn-add-manual').addEventListener('click', async () => {
   const newId = Math.random().toString(36).slice(2, 11);
+  const targetPeriod = selectedPeriod === 'ALL' ? getCurrentYM() : selectedPeriod;
   const newPatient = { id: newId, rm: '00-00-00', nama: 'PASIEN MANUAL', bedName: 'KAMAR EKSTRA', krs: (currentTab === 'krs') };
-  if(currentTab === 'kpra' || currentTab === 'kualitatif') { newPatient.kpra = true; newPatient.krs = true; }
+  if(currentTab === 'krs' || currentTab === 'kpra' || currentTab === 'kualitatif') {
+    newPatient.periode = targetPeriod;
+    newPatient.tglKRS = targetPeriod === getCurrentYM() ? getTodayYMD() : `${targetPeriod}-01`;
+    newPatient.krs = true;
+    newPatient.krsAt = Date.now();
+  }
+  if(currentTab === 'kpra' || currentTab === 'kualitatif') {
+    newPatient.kpra = true;
+    newPatient.kpraAt = Date.now();
+  }
   patients.push(newPatient);
   await persist(newId, newPatient);
   refresh(); showToast('BARIS PASIEN DITAMBAHKAN', 'success');
@@ -958,10 +1091,11 @@ $('file-upload').addEventListener('change', async e => {
         if (bNameNorm !== 'KAMAR EKSTRA') {
             const occupant = patients.find(p => !p.krs && p.bedName && p.bedName.toUpperCase().replace(/\s+/g, ' ').trim().replace(/BED 0+(\d)/, 'BED $1') === bNameNorm && p.rm !== rm);
             if (occupant) {
+                const todayYMD = getTodayYMD();
                 occupant.krs = true;
                 occupant.krsAt = Date.now();
-                const today = new Date();
-                occupant.tglKRS = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+                occupant.tglKRS = todayYMD;
+                occupant.periode = todayYMD.slice(0, 7);
                 persist(occupant.id, occupant);
             }
         }
